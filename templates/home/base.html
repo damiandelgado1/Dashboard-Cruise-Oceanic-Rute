@@ -22,14 +22,12 @@
         <a href="{% url 'room:room_list' %}" class="dashboard-link" id="rooms-link" data-target="rooms"> HABITACIONES </a>
     </nav>
 
-    <section id="cruises" class="dashboard-section" class="cruise-list">
+    <section id="cruises" class="cruise-list">
         {% include 'cruise/list_cruise.html' %}
     </section>
 
-    <section id="rooms" class="dashboard-section" style="display: none;" class="room-list">
+    <section id="rooms" class="room-list">
         {% include 'room/list_room.html' %}
     </section>
-
-    <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
