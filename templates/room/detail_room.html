@@ -3,21 +3,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Cormorant:ital,wght@0,300..700;1,300..700&family=GFS+Didot&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<title> Habitacion Nro. {{ room.number }} </title>
 
-
-<nav>
-    <a href="{% url 'home' %}" class="return"> VOLVER AL INICIO </a>
+<nav class="back-home">
+    <a href="{% url 'home' %}" class="back"> Volver al Inicio </a>
 </nav>
 
-<article>
-    <h3 class="room-number"> HABITACION {{ room.number }} - DESCRIPCION </h3>
-    <p class="description-room"> {{ room.description }} </p>
-    <p class="cruise-room"> Crucero: {{ room.cruise }} </p>
-    <p class="description-room"> Dormitorios: {{ room.bedrooms }} </p>
-    <p class="description-room"> Baño: {{ room.bathroom }} </p>
-    <p class="description-room"> Comedor: {{ room.dining_room }} </p>
-    <p class="room-detail"> Estado de la Habitacion: {{ room.availability }} </p>
-    <p class="room-detail"> Precio: {{ room.price }} </p>
-    <button class="manage-room"> <a href="{% url 'room:modify_room' room.pk %}"> MODIFICAR HABITACION </a> </button>
-    <button class="manage-room"> <a href="{% url 'room:delete_room' room.pk %}"> ELIMINAR HABITACION </a> </button>
+<article class="information-room">
+    <h1 class="room-number"> Habitacion Nro. {{ room.number }} - Descripcion </h1>
+    <p> {{ room.description }} </p>
+    <p> Crucero: {{ room.cruise }} </p>
+    <p> Dormitorios: {{ room.bedrooms }} </p>
+    <p> Baño: {{ room.bathroom }} </p>
+    <p> Comedor: {{ room.dining_room }} </p>
+    <p> Estado de la Habitacion: {{ room.availability }} </p>
+    <p> Precio: {{ room.price }} </p>
 </article>
+
+<nav class="manage-room">
+    <a href="{% url 'room:modify_room' room.pk %}" class="room-update"> MODIFICAR HABITACION </a>
+    <a href="{% url 'room:delete_room' room.pk %}" class="room-remove"> ELIMINAR HABITACION </a>
+</nav>

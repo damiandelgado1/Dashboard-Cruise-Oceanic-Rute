@@ -3,60 +3,60 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Cormorant:ital,wght@0,300..700;1,300..700&family=GFS+Didot&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<title> Crear Habitacion </title>
 
-
-<h3 class="create-room"> CREAR HABITACION PARA ARRIENDO </h3>
+<h1 class="new-room"> Crear Habitacion </h1>
 
 <form method="POST" class="room-create">
     {% csrf_token %}
 
     <div>
-        <label for="{{ form.cruise.id_for_label }}"> NRO. DEL CRUCERO </label> <br>
+        <label for="{{ form.cruise.id_for_label }}"> Nro. del Crucero </label> <br>
         {{ form.cruise }}
     </div>
     <br>
 
     <div>
-        <label for="{{ form.number.id_for_label }}"> NRO. DE LA HABITACION </label> <br>
+        <label for="{{ form.number.id_for_label }}"> Nro. de la Habitacion </label> <br>
         {{ form.number }}
     </div>
     <br>
 
     <div>
-        <label for="{{ form.description.id_for_label }}"> DESCRIPCION DE LA HABITACION </label> <br>
+        <label for="{{ form.description.id_for_label }}"> Descripcion de la Habitacion </label> <br>
         {{ form.description }}
     </div>
     <br>
 
     <div>
-        <label for="{{ form.bedrooms.id_for_label }}"> DORMITORIOS </label> <br>
+        <label for="{{ form.bedrooms.id_for_label }}"> Dormitorios </label> <br>
         {{ form.bedrooms }}
     </div>
     <br>
 
     <div>
-        <label for="{{ form.bathroom.id_for_label }}"> BAÑOS </label> <br>
+        <label for="{{ form.bathroom.id_for_label }}"> Baños </label> <br>
         {{ form.bathroom }}
     </div>
     <br>
 
     <div>
-        <label for="{{ form.dining_room.id_for_label }}"> COMEDOR </label> <br>
+        <label for="{{ form.dining_room.id_for_label }}"> Comedor </label> <br>
         {{ form.dining_room }}
     </div>
     <br>
 
     <div>
-        <label for="{{ form.availability.id_for_label }}"> DISPONIBILIDAD </label> <br>
+        <label for="{{ form.availability.id_for_label }}"> Disponibilidad de la Habitacion </label> <br>
         {{ form.availability }}
     </div>
     <br>
 
     <div>
-        <label for="{{ form.price.id_for_label }}"> PRECIO DE LA HABITACION </label> <br>
+        <label for="{{ form.price.id_for_label }}"> Precio de la Habitacion </label> <br>
         {{ form.price }}
     </div>
     <br>
 
-    <button type="submit" class="new-room"> CREAR HABITACION </button>
+    <button type="submit" class="create-room"> CREAR HABITACION </button>
 </form>

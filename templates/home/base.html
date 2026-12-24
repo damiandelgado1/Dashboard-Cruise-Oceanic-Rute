@@ -13,21 +13,22 @@
 <body>
     <header>
         {% include '_includes/header.html' %}
+        
+        <nav class="create">
+            <a href="{% url 'cruise:create_cruise' %}" class="room-new"> CREAR CRUCERO </a>
+            <a href="{% url 'room:create_room' %}" class="cruise-new"> CREAR HABITACION </a>
+        </nav>
+
+        <nav class="cruise-room-link">
+            <a href="{% url 'cruise:cruise_list' %}" id="cruises-link"> CRUCEROS </a>
+            <a href="{% url 'room:room_list' %}" id="rooms-link"> HABITACIONES </a>
+        </nav>
     </header>
 
-    <nav>
-        <a href="{% url 'room:create_room' %}" class="create"> CREAR HABITACION </a>
-        <a href="{% url 'cruise:create_cruise' %}" class="create"> CREAR CRUCERO </a>
-        <a href="{% url 'cruise:cruise_list' %}" class="dashboard-link" id="cruises-link" data-target="cruises"> CRUCEROS </a>
-        <a href="{% url 'room:room_list' %}" class="dashboard-link" id="rooms-link" data-target="rooms"> HABITACIONES </a>
-    </nav>
-
-    <section id="cruises" class="cruise-list">
+    <main>
         {% include 'cruise/list_cruise.html' %}
-    </section>
-
-    <section id="rooms" class="room-list">
-        {% include 'room/list_room.html' %}
-    </section>
+        
+        {% comment %} {% include 'room/list_room.html' %} {% endcomment %}
+    </main>
 </body>
 </html>

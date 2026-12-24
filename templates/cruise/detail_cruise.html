@@ -3,29 +3,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Cormorant:ital,wght@0,300..700;1,300..700&family=GFS+Didot&family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<title> Informacion del Crucero Nro. {{ cruise.number }} </title>
 
-<nav>
-    <a href="{% url 'home' %}" class="return"> VOLVER AL INICIO </a>
+<nav class="back-home">
+    <a href="{% url 'home' %}" class="back"> Volver al Inicio </a>
 </nav>
 
-<article>
-    <h3 class="description-cruise"> CRUCERO {{ cruise.number }} - DESCRIPCION </h3>
-    <p class="description-cruise"> {{ cruise.description }} </p>
-    <p class="room-cruise"> Nro. de Habitaciones: {{ cruise.rooms }} </p>
+<article class="information-cruise">
+    <h1 class="cruise-number"> Crucero Nro. {{ cruise.number }} - Descripcion </h1>
+    <p> {{ cruise.description }} </p>
+    <p> Nro. de Habitaciones: {{ cruise.rooms }} </p>
 
-    {% for room in rooms %}
+    {% comment %} {% for room in rooms %}
 
         <article>
-            <h3> {{ room.number }} </h3>
+            <h2> Habitacion Nro. {{ room.number }} </h2>
             <p> {{ room.availability }} </p>
-            <button> <a href="{% url 'room:room_detail' room.pk %}"> VER MAS </a> </button>
+            <a href="{% url 'room:room_detail' room.pk %}"> VER MAS </a>
         </article>
 
-    {% endfor %}
+    {% endfor %} {% endcomment %}
 
-    <p class="cruise-detail"> Estado del Crucero {{ cruise.availability }} </p>
-    <p class="cruise-detail"> Precio: {{ cruise.price }} </p>
-
-    <button class="manage-cruise"> <a href="{% url 'cruise:modify_cruise' cruise.pk %}"> MODIFICAR CRUCERO </a> </button> 
-    <button class="manage-cruise"> <a href="{% url 'cruise:delete_cruise' cruise.pk %}"> ELIMINAR CRUCERO </a> </button>
+    <p> Estado del Crucero {{ cruise.availability }} </p>
+    <p> Precio: {{ cruise.price }} </p>
 </article>
+
+<nav class="manage-cruise">
+    <a href="{% url 'cruise:modify_cruise' cruise.pk %}" class="cruise-update"> MODIFICAR CRUCERO </a>
+    <a href="{% url 'cruise:delete_cruise' cruise.pk %}" class="cruise-remove"> ELIMINAR CRUCERO </a>
+</nav>
