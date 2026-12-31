@@ -5,30 +5,29 @@
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
 <title> Informacion del Crucero Nro. {{ cruise.number }} </title>
 
-<nav class="back-home">
-    <a href="{% url 'home' %}" class="back"> Volver al Inicio </a>
-</nav>
+<header>
+    <nav class="back-home">
+        <a href="{% url 'home' %}" class="back"> Volver al Inicio </a>
+    </nav>
+    
+    <h1 class="information-cruise" id="cruise-number"> Crucero Nro. {{ cruise.number }} - Descripcion </h1>
+</header>
 
-<article class="information-cruise">
-    <h1 class="cruise-number"> Crucero Nro. {{ cruise.number }} - Descripcion </h1>
-    <p> {{ cruise.description }} </p>
-    <p> Nro. de Habitaciones: {{ cruise.rooms }} </p>
+<main>
+    <article class="information-cruise">
+        <section>
+            <p> {{ cruise.description }} </p>
+            <p> Nro. de Habitaciones: {{ cruise.rooms }} </p>
+        </section>
 
-    {% comment %} {% for room in rooms %}
+        <section>
+            <p> Estado del Crucero {{ cruise.availability }} </p>
+            <p> Precio: {{ cruise.price }} </p>
+        </section>
+    </article>
 
-        <article>
-            <h2> Habitacion Nro. {{ room.number }} </h2>
-            <p> {{ room.availability }} </p>
-            <a href="{% url 'room:room_detail' room.pk %}"> VER MAS </a>
-        </article>
-
-    {% endfor %} {% endcomment %}
-
-    <p> Estado del Crucero {{ cruise.availability }} </p>
-    <p> Precio: {{ cruise.price }} </p>
-</article>
-
-<nav class="manage-cruise">
-    <a href="{% url 'cruise:modify_cruise' cruise.pk %}" class="cruise-update"> MODIFICAR CRUCERO </a>
-    <a href="{% url 'cruise:delete_cruise' cruise.pk %}" class="cruise-remove"> ELIMINAR CRUCERO </a>
-</nav>
+    <div class="manage-cruise">
+        <a href="{% url 'cruise:modify_cruise' cruise.pk %}" class="cruise-update"> MODIFICAR CRUCERO </a>
+        <a href="{% url 'cruise:delete_cruise' cruise.pk %}" class="cruise-remove"> ELIMINAR CRUCERO </a>
+    </div>
+</main>

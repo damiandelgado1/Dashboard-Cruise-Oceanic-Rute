@@ -5,22 +5,35 @@
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
 <title> Informacion de la Habitacion Nro. {{ room.number }} </title>
 
-<nav class="back-home">
-    <a href="{% url 'home' %}" class="back"> Volver al Inicio </a>
-</nav>
+<header>
+    <nav class="back-home">
+        <a href="{% url 'home' %}" class="back"> Volver al Inicio </a>
+    </nav>
 
-<article class="information-room">
-    <h1 class="room-number"> Habitacion Nro. {{ room.number }} - Descripcion </h1>
-    <p> {{ room.description }} </p>
-    <p> Crucero: {{ room.cruise }} </p>
-    <p> Dormitorios: {{ room.bedrooms }} </p>
-    <p> Baño: {{ room.bathroom }} </p>
-    <p> Comedor: {{ room.dining_room }} </p>
-    <p> Estado de la Habitacion: {{ room.availability }} </p>
-    <p> Precio: {{ room.price }} </p>
-</article>
+    <h1 class="information-room" id="room-number"> Habitacion Nro. {{ room.number }} - Descripcion </h1>
+</header>
 
-<nav class="manage-room">
-    <a href="{% url 'room:modify_room' room.pk %}" class="room-update"> MODIFICAR HABITACION </a>
-    <a href="{% url 'room:delete_room' room.pk %}" class="room-remove"> ELIMINAR HABITACION </a>
-</nav>
+<main>
+    <article class="information-room">
+        <section>
+            <p> {{ room.description }} </p>
+        </section>
+
+        <section>
+            <p> Crucero: {{ room.cruise }} </p>
+            <p> Dormitorios: {{ room.bedrooms }} </p>
+            <p> Baño: {{ room.bathroom }} </p>
+            <p> Comedor: {{ room.dining_room }} </p>
+        </section>
+
+        <section>
+            <p> Estado de la Habitacion: {{ room.availability }} </p>
+            <p> Precio: {{ room.price }} </p>
+        </section>
+    </article>
+
+    <div class="manage-room">
+        <a href="{% url 'room:modify_room' room.pk %}" class="room-update"> MODIFICAR HABITACION </a>
+        <a href="{% url 'room:delete_room' room.pk %}" class="room-remove"> ELIMINAR HABITACION </a>
+    </div>
+</main>
